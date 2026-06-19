@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <h1>Overwatch Info</h1>
+  <div class="nav-links">
+    <a href="Heros.html" class="nav-button">Heroes</a>
+    <a href="About.html" class="nav-button">About</a>
+    <a href="Maps.html" class="nav-button">Maps</a>
+  </div>
+
+  <main class="container">
+    
+    <p>Welcome to a fan site for Overwatch, the team-based shooter that combines fast-paced action, iconic heroes, and competitive teamwork.</p>
+
+    <section class="hero-card">
+      <div class="slideshow-container">
+        <div class="slideshow-slide">
+          <img src="Game art/GameArt 1.png" alt="Overwatch game art 1">
+        </div>
+        <div class="slideshow-slide">
+          <img src="Game art/GameArt 2.png" alt="Overwatch game art 2">
+        </div>
+        <div class="slideshow-slide">
+          <img src="Game art/GameArt 3.png" alt="Overwatch game art 3">
+        </div>
+
+        <button class="prev" aria-label="Previous slide">&#10094;</button>
+        <button class="next" aria-label="Next slide">&#10095;</button>
+      </div>
+
+      <div class="slide-dots">
+        <span class="slide-dot" data-slide="0"></span>
+        <span class="slide-dot" data-slide="1"></span>
+        <span class="slide-dot" data-slide="2"></span>
+      </div>
+
+      <div class="hero-body">
+        <h2 class="hero-name">Overwatch: The Game</h2>
+        <p class="hero-desc">Overwatch is a global multiplayer shooter where players choose from diverse heroes in three roles: Damage, Tank, and Support. Each battle is centered on objectives, requiring quick thinking, strong teamwork, and hero synergy.</p>
+      </div>
+    </section>
+
+    <section class="hero-card">
+      <div class="hero-body">
+        <h2 class="hero-name">Streaming and the Community</h2>
+        <p class="hero-desc">Overwatch has a vibrant streaming community across platforms like Twitch and YouTube, where players share gameplay, strategy guides, and highlight reels. Streamers help new fans learn heroes, showcase epic moments, and build communities around teamwork and competitive play.</p>
+        <p class="hero-desc">The streaming scene also supports esports events, with broadcasts of tournaments, casted matches, and community events that bring together fans, creators, and players from around the world.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const slides = document.querySelectorAll('.slideshow-slide');
+    const dots = document.querySelectorAll('.slide-dot');
+    const prevButton = document.querySelector('.prev');
+    const nextButton = document.querySelector('.next');
+    let currentSlide = 0;
+    let slideInterval;
+
+    function showSlide(index) {
+      if (index < 0) index = slides.length - 1;
+      if (index >= slides.length) index = 0;
+      slides.forEach((slide, i) => {
+        slide.style.display = i === index ? 'block' : 'none';
+      });
+      dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
+      currentSlide = index;
+    }
+
+    function startSlideshow() {
+      slideInterval = setInterval(() => showSlide(currentSlide + 1), 4000);
+    }
+
+    function stopSlideshow() {
+      clearInterval(slideInterval);
+    }
+
+    prevButton.addEventListener('click', () => {
+      stopSlideshow();
+      showSlide(currentSlide - 1);
+      startSlideshow();
+    });
+    nextButton.addEventListener('click', () => {
+      stopSlideshow();
+      showSlide(currentSlide + 1);
+      startSlideshow();
+    });
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        stopSlideshow();
+        showSlide(Number(dot.dataset.slide));
+        startSlideshow();
+      });
+    });
+
+    showSlide(0);
+    startSlideshow();
+  </script>
+</body>
+
+</html>

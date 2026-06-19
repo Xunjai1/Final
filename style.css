@@ -1,0 +1,121 @@
+@font-face {
+  font-family: 'Big Noodle Titling';
+  src: url('./Font/big_noodle_titling.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Big Noodle Titling';
+  src: url('./Font/big_noodle_titling_oblique.ttf') format('truetype');
+  font-weight: normal;
+  font-style: oblique;
+}
+
+body {
+    font-size: 30px;  /* Change this value as needed */
+  margin: 150px;
+  font-family: 'Big Noodle Titling', Arial, sans-serif;
+background: #020024;
+background: linear-gradient(90deg, rgba(2, 0, 36, 1) 0%, rgba(9, 9, 121, 1) 35%, rgba(0, 212, 255, 1) 100%);
+  color: #fff;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+button,
+a.button,
+a.nav-button {
+  display: inline-block;
+  padding: 10px 18px;
+  border: none;
+  background: #0078d4;
+  color: #fff;
+  border-radius: 4px;
+  text-decoration: none;
+  cursor: pointer;
+  margin: 10px 10px 0 0;
+}
+
+a.nav-button { margin-bottom: 10px; }
+
+.slideshow-container {
+  position: relative;
+  max-width: 100%;
+  margin: 0 auto 20px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+.slideshow-slide {
+  display: none;
+}
+
+.slideshow-slide img {
+  width: 100%;
+  display: block;
+}
+
+.prev,
+.next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.55);
+  color: #fff;
+  border: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.prev { left: 12px; }
+.next { right: 12px; }
+
+.slide-dots {
+  text-align: center;
+  padding: 12px 0;
+}
+
+.slide-dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin: 0 5px;
+  background: rgba(255,255,255,0.5);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.slide-dot.active {
+  background: #0078d4;
+}
+
+.hero-body {
+  padding: 20px;
+}
+
+.hero-name {
+  font-size: 1.75rem;
+  margin: 0 0 10px;
+}
+
+.hero-desc {
+  margin: 0 0 12px;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+button:hover,
+a.button:hover,
+a.nav-button:hover {
+  background: #005a9e;
+}
